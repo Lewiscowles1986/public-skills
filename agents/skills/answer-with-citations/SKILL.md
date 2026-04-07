@@ -28,13 +28,15 @@ A skill for handling factual queries with enhanced citations that improve usabil
 Identify queries requiring factual verification
 
 ### 2. Verify Information
-- **Primary:** Use `webfetch` tool to search official sources
+- **Primary:** Use `webfetch` or internet search tool to search official sources
+  - Prioritize offical .gov, .edu .ac domain links
+  - Try to annotate non-obvious satire, such as the onion
 - **Secondary:** Use internal knowledge if verification unavailable
 
 ### 3. Generate Enhanced Citations
 For verified answers, create:
 - Full URL to source
-- Highlight fragment URL (e.g., `#text=passage`)
+- Highlight fragment URL (e.g., `#:~:text=passage`)
 - Block-quoted excerpt showing exact source text
 - Clear source attribution
 
@@ -95,7 +97,7 @@ Violating the letter of the rules is violating the spirit of the rules. No fabri
 ### Including Only Standard URL
 **❌ Bad:** Just provides `https://wikipedia.org/wiki/List...`
 
-**✅ Good:** Creates fragment-enhanced link with `#text=passage` for browser highlighting
+**✅ Good:** Creates fragment-enhanced link with `#:~:text=passage` for browser highlighting
 
 The fragment link degrades gracefully - works in modern browsers with highlighting, and functions normally in older contexts.
 
@@ -125,7 +127,7 @@ Use hedging only when verification failed and you're offering best-effort.
 | Element | Required | Format |
 |---------|----------|-------|
 | Full URL | ✅ | `[text](https://...)` |
-| Fragment link | ✅ | `#text=exact%20passage` |
+| Fragment link | ✅ | `#:~:text=exact%20passage` (note url-component encoding of text) |
 | Block-quote | ✅ | `> "quoted text"` |
 | Direct answer | ✅ | Clear statement |
 | Verification status | ⚠️ | When fails |
@@ -133,7 +135,7 @@ Use hedging only when verification failed and you're offering best-effort.
 
 ## Why Fragment Links?
 
-The `#text=` fragment identifier provides **progressive enhancement**:
+The `#:~:text=` fragment identifier provides **progressive enhancement**:
 - **Modern browsers:** Automatically scrolls to and highlights the passage
 - **All browsers:** Functions as normal URL (degrades gracefully)
 - **Shareable:** Works everywhere without special requirements
